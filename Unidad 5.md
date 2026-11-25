@@ -1,0 +1,74 @@
+
+**Red y host**:
+
+Toda direccion tiene dos partes: la parte de red, igual para todos los equipos del grupo, y la parte de host, identifica a cada equipo
+
+La direccion sola no dice donde termina una y empieza la otra.
+
+**Direcciones publicas:**
+
+Las direcciones publicas son unicas en todo Internet y las asigna el **proveedor de servicio** (ISP).
+
+Un equipo con direccion publica es alcanzable desde internet; las privadas no
+
+**Direcciones privadas:**
+Se usan solo dentro de una red y no se enrutan en Internet: 10.0.0.0/8, 172.16.0.0/12 y 192.168.0.0/16. para salir a Internet usan  **NAT**
+
+**Direcciones especiales**:
+
+127.0.0.1 es el loopback (el propio equipo) y 169.254.0.0/16 es la asignacion automatica (**APIPA**) cuando falla el DHCP.
+
+0.0.0.0/0 es la reuta predeterminada
+
+**DIrecciones IPv4:**
+
+Una direccion IPv4 tiene 32 bits escritos en 4 octetos decimales separados por puntos, como 192.168.1.10; una parte identifica la red y la otra el host.
+
+**DHCP:**
+
+El cliente obtiene su configuracion en cuatro pasos, **DORA; Discover, Offer, Request y Acknowledge**. el primer mensaje es un **broadcast**.
+
+El servidor entrega, **IP, mascara, puerta de enlace y DNS**.
+
+**Para que sirve?**
+
+**DHCP:** (protocolo de configuracion de host) es un servicio que asigna direcciones IP automaticamente a los equipos de la red.
+
+Evita configurar cada equipo a mano y los conflictos por direcciones duplicadas.
+
+## Proceso DHCP (DORA)
+
+| Mensaje | Acrónimo | Flujo | Destino (L3 / L2) | Función principal |
+| :--- | :---: | :--- | :--- | :--- |
+| **1. DHCP Discover** | **D** | Cliente $\rightarrow$ Servidor(es) | Broadcast (`255.255.255.255` / `FF:FF:FF:FF:FF:FF`) | El cliente busca servidores DHCP disponibles en la subred al no tener IP configurada (usa origen `0.0.0.0`). |
+| **2. DHCP Offer** | **O** | Servidor $\rightarrow$ Cliente | Unicast o Broadcast | El servidor ofrece una configuración de red (IP disponible, máscara, *gateway*, DNS y tiempo de *lease*). |
+| **3. DHCP Request** | **R** | Cliente $\rightarrow$ Servidor(es) | Broadcast (`255.255.255.255` / `FF:FF:FF:FF:FF:FF`) | El cliente acepta formalmente una oferta (indicando el servidor elegido con la opción 54) y descarta el resto. |
+| **4. DHCP Ack** | **A** | Servidor $\rightarrow$ Cliente | Unicast o Broadcast | El servidor confirma la asignación, registra el *lease* y autoriza al cliente a usar la dirección IP. |
+
+> [!note] Unicast vs. Broadcast en Offer y Ack
+> Aunque el cliente aún no tiene la IP asignada durante el **Offer** y el **Ack**, el servidor suele enviarlos por **Unicast** apuntando a la MAC del cliente y a la IP ofrecida. Si el cliente activa el *Broadcast Flag* (porque su pila TCP/IP no acepta unicast sin interfaz configurada), el servidor responde por **Broadcast**.
+
+### Mensajes adicionales del ciclo de vida
+- **DHCP NAK:** El servidor rechaza la solicitud (ej. renovación de una IP que ya no corresponde a la subred).
+- **DHCP Release:** El cliente libera voluntariamente su IP antes de que expire el *lease*.
+- **DHCP Decline:** El cliente avisa al servidor que la IP ofrecida ya está en uso en la red (detectado vía *Gratuitous ARP*).
+
+**Tiempo de concesion:**
+
+La direccion se entrega en prestamo por tiempo de concesion (lease), no de forma permanente.
+
+el cliente renueva a la mitad del tiempo; en windows, ipconfig/release libera la direccion e ipconfig/renew pide otra.
+
+**El pool de direcciones**:
+
+El servidor reparte direcciones de un POOl ( rango) y entrega con ellas la mascara, la puerta de enlace y el dns.
+
+las direcciones fijas de servidores, impresoras y routers se excluyen del pool, o se reserva por la misma direccion mac.
+
+**Actividad 5.1:**
+
+|            | ¿Qué es?                                                                                  | ¿Para qué sirve?                                                                                                                                             |
+| :--------- | :---------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Capa 2** | Es donde los dispositivos se hablan por su dirección física dentro de la misma red local. | Para mover datos de un dispositivo a otro dentro de la misma red sin hacerse bolas y detectando si algún dato llegó dañado.                                  |
+| **Capa 3** | Es la capa de las direcciones IP y los routers.                                           | Para encontrar el mejor camino y mandar los datos de una red a otra hasta que lleguen a su destino final (es como tal lo que hace que funcione el internet). |
+| **Capa 4** | Es la capa que controla la entrega de los datos                                           | Para asegurar que los datos lleguen completos y en orden o mandarlos rápido sin importar si se pierde algo en el camino                                      |
