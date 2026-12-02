@@ -72,3 +72,14 @@ las direcciones fijas de servidores, impresoras y routers se excluyen del pool, 
 | **Capa 2** | Es donde los dispositivos se hablan por su dirección física dentro de la misma red local. | Para mover datos de un dispositivo a otro dentro de la misma red sin hacerse bolas y detectando si algún dato llegó dañado.                                  |
 | **Capa 3** | Es la capa de las direcciones IP y los routers.                                           | Para encontrar el mejor camino y mandar los datos de una red a otra hasta que lleguen a su destino final (es como tal lo que hace que funcione el internet). |
 | **Capa 4** | Es la capa que controla la entrega de los datos                                           | Para asegurar que los datos lleguen completos y en orden o mandarlos rápido sin importar si se pierde algo en el camino                                      |
+Actividad 5.2:
+
+**UDP:**
+El UDP son transferencias de datos no garantizados con encabezados de 8 bits, basicamente son videos en vivo, juegos en linea, o cualquier otro servicio que dependa de otro en tiempo real
+
+**TCP:**
+El TCP son trasnmisiones de datos mas lentos pero garantizados, datos estaticos como lo es google, o servicios que ya estan predefinidos anteriormente.
+
+
+
+
