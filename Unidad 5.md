@@ -81,5 +81,86 @@ El UDP son transferencias de datos no garantizados con encabezados de 8 bits, ba
 El TCP son trasnmisiones de datos mas lentos pero garantizados, datos estaticos como lo es google, o servicios que ya estan predefinidos anteriormente.
 
 
+**Actividad 5.3:**
+
+**DNS**
+
+**Definición:** Es un sistema jerárquico y distribuido que traduce nombres de dominio legibles para las personas (como `google.com`) a direcciones IP numéricas, para que las computadoras puedan identificarse y comunicarse entre sí en la red.
+
+**Ventajas:**
+
+- Nos evita tener que memorizar direcciones IP numéricas.
+    
+- Permite cambiar la IP o el servidor físico sin tener que modificar el nombre del dominio.
+    
+- Facilita el balanceo de carga usando múltiples registros para repartir el tráfico.
+    
+- Su arquitectura distribuida y el uso de caché ayudan a evitar puntos únicos de falla y aceleran las consultas repetidas.
+    
+
+**Desventajas:**
+
+- La resolución de nombres agrega un pequeño retraso antes de establecer la conexión si el dominio no está en caché.
+    
+- Por defecto transmite las consultas en texto plano, lo que lo hace vulnerable a ataques como envenenamiento de caché (_DNS spoofing_), intercepción o DDoS (por lo que requiere extensiones como DNSSEC o DoH).
+    
+- Los cambios en los registros dependen del tiempo de vida (TTL), así que las actualizaciones no se reflejan al instante en todo el mundo.
+    
+
+**HTTP vs HTTPS**
+
+**Definición:**
+
+- **HTTP (Hypertext Transfer Protocol):** Es el protocolo que se usa en la web para transferir datos (como HTML, JSON o imágenes) bajo un modelo cliente-servidor sin estado. Envía toda la información en texto plano por el puerto 80.
+    
+- **HTTPS (HTTP Secure):** Es la versión segura de HTTP. Cifra toda la comunicación usando el protocolo TLS (el sucesor de SSL) y funciona por defecto en el puerto 443.
+    
+
+**Ventajas (de HTTPS frente a HTTP):**
+
+- **Confidencialidad:** Cifra los datos mientras viajan por la red, evitando que terceros puedan leer contraseñas, tokens o información personal.
+    
+- **Integridad:** Asegura que la información no sea modificada ni inyectada (por ejemplo, publicidad maliciosa) durante el trayecto.
+    
+- **Autenticación:** Usa certificados digitales emitidos por una Autoridad Certificadora (CA) para comprobar que el servidor realmente es quien dice ser.
+    
+- **Compatibilidad y posicionamiento:** Los navegadores actuales marcan los sitios HTTP como "No seguros" y bloquean funciones modernas (como geolocalización, Service Workers o HTTP/2 y HTTP/3) si la conexión no está cifrada.
+    
+
+**Desventajas (de HTTPS frente a HTTP):**
+
+- **Mayor carga y latencia inicial:** La negociación criptográfica al inicio de la conexión (_TLS handshake_) consume un poco más de CPU y tiempo, aunque hoy en día casi no se nota gracias a TLS 1.3.
+    
+- **Gestión de certificados:** Obliga a tramitar, instalar y renovar certificados periódicamente; si uno caduca o queda mal configurado, los usuarios no pueden entrar al sitio.
+    
+- **Dificultad para inspeccionar tráfico:** Complica el monitoreo en redes corporativas o el almacenamiento en caché en proxies intermedios, ya que los datos van cifrados de extremo a extremo.
 
 
+### Capa 6: presentación 
+La capa de presentación prepara los datos para que el otro extremo  los entienda. Sus tres tareas principales son traducir formatos,comprimir y cifrar.
+
+### Capa 7 : 
+
+Traducción , comprensión y cifrado 
+
+Traducir: convertir en un formato común (ASCII,Unicode,JPEG,PNG,MP4,JSON,XML)
+Comprimir: enviar menos bits.Cifrar :proteger el contenido; hoy lo hace TLS , el candado de HTTPS.
+
+https://web.whatsapp.com
+
+**DNS de Google**:
+Las direcciones principales del servicio gratuito de resolución de nombres [Google Public DNS](https://developers.google.com/speed/public-dns?hl=es-419) son **8.8.8.8** y **8.8.4.4**.
+
+Direcciones IP
+
+- **IPv4 primario:** `8.8.8.8`
+
+- **IPv4 secundario:** `8.8.4.4`
+
+**DNS de CloudFare:**
+
+Puedes configurar estas direcciones en tu dispositivo o router para navegar más rápido y con mayor privacidad: 
+
+- **Estándar (sin filtros):**
+    - IPv4 primario: `1.1.1.1`
+    - IPv4 secundario: `1.0.0.1`
